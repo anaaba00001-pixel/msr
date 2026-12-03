@@ -28,4 +28,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://hillgpx.com/sitemap.xml
+Sitemap: /sitemap.xml

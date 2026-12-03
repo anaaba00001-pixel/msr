@@ -86,3 +86,30 @@
     align-items: stretch;
   }
 }
+
+.hail-enhancement-panel {
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid #c8dddd;
+  border-radius: 16px;
+  background: #f5fbfb;
+  color: #064f5d;
+}
+.hail-readiness { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+.hail-readiness strong { font-size: 1.15rem; }
+.hail-readiness span, .hail-verification-copy, .hail-risk-copy { color: #496970; font-size: .92rem; }
+.hail-verification-copy, .hail-risk-copy { margin: 8px 0 0; }
+.hail-risk-copy { color: #7a4b00; }
+.hail-services-copy { margin: 10px 0 0; color: #496970; font-size: .92rem; }
+.hail-gear-list { margin: 10px 0 0; padding-inline-start: 1.2rem; color: #496970; font-size: .92rem; }
+.hail-enhancement-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hail-enhancement-actions button, .hail-enhancement-actions a {
+  min-height: 42px; padding: 8px 14px; border: 1px solid #9cc4c7; border-radius: 10px;
+  background: #fff; color: #064f5d; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.hail-enhancement-actions a { background: #064f5d; color: #fff; border-color: #064f5d; }
+@media (max-width: 560px) { .hail-enhancement-actions > * { flex: 1 1 100%; } }
+
+.data-quality-panel { display: grid; gap: 5px; margin: 18px 0 22px; padding: 14px 16px; border: 1px solid #c8dddd; border-radius: 14px; background: #f5fbfb; color: #064f5d; }
+.data-quality-panel span { color: #496970; font-size: .92rem; }
+.data-quality-panel a { justify-self: start; margin-top: 5px; color: #064f5d; font-weight: 700; }
