@@ -176,9 +176,13 @@ button, input, select, textarea { font-family: inherit; }
 .header-search .home-search-where { min-width: 0; padding-inline-end: 76px !important; padding-inline-start: 16px !important; overflow: hidden; }
 .header-search .home-search-where input { min-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .header-search .home-search-go { z-index: 2; inset-inline-end: 8px; }
+.units-toggle { grid-template-columns: repeat(2, minmax(54px, 1fr)); min-width: 114px; padding: 3px; direction: rtl; }
+.units-opt { width: auto; min-width: 54px; height: 36px; padding-inline: 8px; white-space: nowrap; font-size: 14px; line-height: 1.2; }
+.units-thumb { height: calc(100% - 6px); }
 @media (max-width: 743px) {
   .site-header .header-search .home-search-where { padding-inline-start: 48px !important; padding-inline-end: 52px !important; }
   .site-header .header-search .home-search-go { inset-inline-end: 4px; }
+  .site-header .units-toggle { min-width: 112px; }
 }
 .home-suggestion, .tile, .result-card, .hail-trail-card, .venue-card { border-color: var(--border); box-shadow: 0 4px 14px #00546114; }
 .tile:hover, .result-card:hover, .hail-trail-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #0054611f; }
