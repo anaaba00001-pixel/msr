@@ -6,11 +6,55 @@
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=()
   X-Frame-Options: SAMEORIGIN
 
-# Hashed app bundles never change: cache for a year.
-/assets/*
+# HTML entry points contain the asset version and must revalidate on deploy.
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+/404.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Fingerprinted app bundles never change: cache for a year.
+/assets/index-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/MapView-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/rolldown-runtime-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/venueGlyphs-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/maplibre-gl-worker-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/MiniMap-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/renderThumb-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/timeZoneCountries-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/index-*.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/maplibre-gl-*.css
   Cache-Control: public, max-age=31536000, immutable
 
-# Data, photos and route images change with each data build: cache a day.
+# Stable enhancement files must revalidate so deployments become visible immediately.
+/assets/home-polish.js
+  Cache-Control: no-cache, no-store, must-revalidate
+/assets/neutral-language.js
+  Cache-Control: no-cache, no-store, must-revalidate
+/assets/hail-enhancements.js
+  Cache-Control: no-cache, no-store, must-revalidate
+/assets/responsive-fixes.css
+  Cache-Control: no-cache, no-store, must-revalidate
+/assets/build-version.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Data indexes and CSV are refreshed in place; always revalidate them.
+/data/hail-trails.csv
+  Cache-Control: no-cache, no-store, must-revalidate
+/data/venues.json
+  Cache-Control: no-cache, no-store, must-revalidate
+/data/routes.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Other data, photos and route images can be cached briefly.
 /data/*
   Cache-Control: public, max-age=86400
 /photos/*

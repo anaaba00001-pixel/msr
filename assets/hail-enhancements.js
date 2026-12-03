@@ -64,16 +64,31 @@
       if (!title || !detail) return;
       const facts = [...card.querySelectorAll('p')].map((p) => p.textContent.trim()).filter(Boolean);
       card.dataset.minimalCard = '1';
-      card.replaceChildren();
+      // Keep React-owned children intact; add the compact presentation as an
+      // additive enhancement instead of replacing the card subtree.
+      card.classList.add('hail-minimal-card');
+      card.querySelector('.hail-trail-card-link[data-hail-generated="true"]')?.remove();
       const link = document.createElement('a');
       link.className = 'hail-trail-card-link';
+      link.dataset.hailGenerated = 'true';
       link.href = detail;
       link.innerHTML = `<span class="hail-trail-card-image" role="img" aria-label="${esc(title)}"></span><span class="hail-trail-card-body"><strong class="hail-trail-card-title">${esc(title)}</strong><span class="hail-trail-card-fact">${esc(facts[0] || 'مسار في حائل')}</span><span class="hail-trail-card-fact">${esc(facts[1] || 'الصعوبة قيد التحقق')}</span></span>`;
       card.append(link);
     });
   }
-  const observer = new MutationObserver(() => { cleanBranding(); enhanceVenue(); enhanceTrailCards(); });
-  observer.observe(document.documentElement, { childList: true, subtree: true });
+  let queued = false;
+  const runEnhancements = () => {
+    queued = false;
+    cleanBranding();
+    enhanceVenue();
+    enhanceTrailCards();
+  };
+  const observer = new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(runEnhancements);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
   cleanBranding();
   enhanceVenue();
   enhanceTrailCards();
