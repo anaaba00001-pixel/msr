@@ -12,39 +12,9 @@
 /404.html
   Cache-Control: no-cache, no-store, must-revalidate
 
-# Fingerprinted app bundles never change: cache for a year.
-/assets/index-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/MapView-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/rolldown-runtime-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/venueGlyphs-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/maplibre-gl-worker-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/MiniMap-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/renderThumb-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/timeZoneCountries-*.js
-  Cache-Control: public, max-age=31536000, immutable
-/assets/index-*.css
-  Cache-Control: public, max-age=31536000, immutable
-/assets/maplibre-gl-*.css
-  Cache-Control: public, max-age=31536000, immutable
-
-# Stable enhancement files must revalidate so deployments become visible immediately.
-/assets/home-polish.js
-  Cache-Control: no-cache, no-store, must-revalidate
-/assets/neutral-language.js
-  Cache-Control: no-cache, no-store, must-revalidate
-/assets/hail-enhancements.js
-  Cache-Control: no-cache, no-store, must-revalidate
-/assets/responsive-fixes.css
-  Cache-Control: no-cache, no-store, must-revalidate
-/assets/build-version.js
-  Cache-Control: no-cache, no-store, must-revalidate
+# During development, every asset must revalidate so same-name changes appear.
+/assets/*
+  Cache-Control: no-cache, must-revalidate
 
 # Data indexes and CSV are refreshed in place; always revalidate them.
 /data/hail-trails.csv
