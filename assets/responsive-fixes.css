@@ -113,6 +113,33 @@
 .data-quality-panel { display: grid; gap: 5px; margin: 18px 0 22px; padding: 14px 16px; border: 1px solid #c8dddd; border-radius: 14px; background: #f5fbfb; color: #064f5d; }
 .data-quality-panel span { color: #496970; font-size: .92rem; }
 .data-quality-panel a { justify-self: start; margin-top: 5px; color: #064f5d; font-weight: 700; }
+.trail-picker, .trail-picker-panel, .hail-all-trails { background: #fff; border: 0; box-shadow: none; border-radius: 0; }
+.trail-picker-panel { padding: 24px 0; }
+.trail-picker-panel form { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 10px; }
+.trail-picker-panel .hail-quick-filters { display: contents; }
+.trail-picker-panel .hail-quick-filters label { min-width: 150px; }
+.trail-picker-panel form > button { min-height: 44px; }
+.hail-search-row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; max-width: 980px; margin-inline: auto; }
+.hail-search-row .hail-trail-search input { min-height: 48px; border-radius: 12px; }
+.hail-search-row .hail-filters { align-self: end; }
+.hail-search-row .hail-filters summary { min-height: 48px; }
+.hail-trail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; gap: 24px; }
+.hail-trail-card { padding: 0; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px #00546114; }
+.hail-trail-card-link { display: block; height: 100%; color: var(--ink); text-decoration: none; }
+.hail-trail-card-link:hover { color: var(--ink); }
+.hail-trail-card-image { display: block; aspect-ratio: 16 / 9; background-image: linear-gradient(145deg, #00546199, #01879066 58%, #00b7b577), url('/brand/missing-place.png'); background-size: cover; background-position: center; position: relative; overflow: hidden; }
+.hail-trail-card-image::after { content: ''; position: absolute; inset: 0; opacity: .26; background: repeating-radial-gradient(ellipse at 35% 40%, #fff 0 1px, transparent 1px 22px); }
+.hail-trail-card-body { display: grid; gap: 6px; padding: 18px 20px 20px; }
+.hail-trail-card-title { font-size: 1.35rem; line-height: 1.35; }
+.hail-trail-card-fact { color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.hail-trail-card-fact:nth-of-type(3) { color: var(--accent); font-weight: 700; }
+.hail-catalog-actions { display: none !important; }
+@media (max-width: 760px) {
+  .hail-search-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .hail-trail-grid { grid-template-columns: 1fr; gap: 16px; }
+  .hail-trail-card-image { aspect-ratio: 16 / 9; }
+  .hail-trail-card-title { font-size: 1.2rem; }
+}
 
 /* Visual system: the four approved Hail colours only. */
 :root {

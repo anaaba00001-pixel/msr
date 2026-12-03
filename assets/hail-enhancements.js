@@ -56,8 +56,25 @@
       if (/hillgpx/i.test(node.textContent || '')) node.textContent = (node.textContent || '').replace(/hillgpx/gi, 'مسارات حائل');
     });
   }
-  const observer = new MutationObserver(() => { cleanBranding(); enhanceVenue(); });
+  function enhanceTrailCards() {
+    document.querySelectorAll('.hail-trail-card').forEach((card) => {
+      if (card.dataset.minimalCard === '1') return;
+      const title = card.querySelector('h3')?.textContent?.trim();
+      const detail = card.querySelector('a[href*="#trail/"]')?.getAttribute('href');
+      if (!title || !detail) return;
+      const facts = [...card.querySelectorAll('p')].map((p) => p.textContent.trim()).filter(Boolean);
+      card.dataset.minimalCard = '1';
+      card.replaceChildren();
+      const link = document.createElement('a');
+      link.className = 'hail-trail-card-link';
+      link.href = detail;
+      link.innerHTML = `<span class="hail-trail-card-image" role="img" aria-label="${esc(title)}"></span><span class="hail-trail-card-body"><strong class="hail-trail-card-title">${esc(title)}</strong><span class="hail-trail-card-fact">${esc(facts[0] || 'مسار في حائل')}</span><span class="hail-trail-card-fact">${esc(facts[1] || 'الصعوبة قيد التحقق')}</span></span>`;
+      card.append(link);
+    });
+  }
+  const observer = new MutationObserver(() => { cleanBranding(); enhanceVenue(); enhanceTrailCards(); });
   observer.observe(document.documentElement, { childList: true, subtree: true });
   cleanBranding();
   enhanceVenue();
+  enhanceTrailCards();
 })();
