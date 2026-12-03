@@ -1,0 +1,88 @@
+/* Keep long Arabic and translated labels inside interactive controls. */
+:is(button, a, [role="button"]) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(button, a, [role="button"]) > :is(span, strong, em) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+:is(
+  .btn,
+  .view-toggle,
+  .dropzone-browse,
+  .gpx-save,
+  .gpx-download,
+  .filter-open,
+  .chip,
+  .seg-btn,
+  .venue-primary-action,
+  .venue-download-action,
+  .venue-mobile-bar button,
+  .venue-mobile-secondary-actions button,
+  .venue-mobile-secondary-actions a,
+  .home-tab,
+  .home-search-go,
+  .mode-tab,
+  .photo-url-row button,
+  .venue-gallery-actions button,
+  .mini-map-open,
+  .oss-inline,
+  .route-picker-link,
+  .hail-map-button,
+  .hail-search-row .hail-filters summary,
+  .hail-more-groups summary,
+  .hail-place-groups button,
+  .route-map-all,
+  .category-more summary,
+  .ac-btn,
+  .cta
+) {
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+  justify-content: center;
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+:is(
+  .btn,
+  .view-toggle,
+  .venue-primary-action,
+  .venue-download-action,
+  .venue-mobile-bar button,
+  .home-search-go,
+  .hail-map-button,
+  .hail-search-row .hail-filters summary,
+  .cta
+) {
+  min-height: 48px;
+}
+
+.home-search-go span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .hail-search-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .hail-search-row > :is(.hail-filters, .hail-map-button),
+  .hail-search-row .hail-filters summary,
+  .hail-map-button {
+    width: 100%;
+  }
+
+  .ac-dialog-actions {
+    align-items: stretch;
+  }
+}
