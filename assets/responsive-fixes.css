@@ -285,3 +285,6 @@ button, input, select, textarea { font-family: inherit; }
     width: 100%;
   }
 }
+
+/* The detail header no longer shows the duplicate Save/Share actions. */
+.venue-icon-actions { display: none !important; }
