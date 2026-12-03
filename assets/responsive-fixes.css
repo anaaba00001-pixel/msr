@@ -162,7 +162,7 @@ button, input, select, textarea { font-family: inherit; }
 .home-tab[aria-selected="true"], .home-tab.active, .primary-nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
 .btn, .home-search-go, .venue-primary-action, .hail-map-button { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn:hover, .home-search-go:hover, .venue-primary-action:hover, .hail-map-button:hover { background: var(--ink); border-color: var(--ink); }
-.trail-hero { background-color: var(--ink); background-image: repeating-radial-gradient(ellipse at 20% 20%, #01879022 0 1px, transparent 1px 26px); color: #fff; }
+.trail-hero { background-color: var(--ink); background-image: linear-gradient(110deg, #005461e8, #018790b8), url('/brand/missing-place.png'); background-size: cover; background-position: center; color: #fff; }
 .trail-hero::before, .trail-hero::after { opacity: .12; }
 .home-search, .home-search-field, .hail-trail-search input, .hail-filter-grid select { border-color: var(--border); }
 .home-suggestion, .tile, .result-card, .hail-trail-card, .venue-card { border-color: var(--border); box-shadow: 0 4px 14px #00546114; }
