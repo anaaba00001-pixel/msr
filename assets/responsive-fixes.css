@@ -113,3 +113,67 @@
 .data-quality-panel { display: grid; gap: 5px; margin: 18px 0 22px; padding: 14px 16px; border: 1px solid #c8dddd; border-radius: 14px; background: #f5fbfb; color: #064f5d; }
 .data-quality-panel span { color: #496970; font-size: .92rem; }
 .data-quality-panel a { justify-self: start; margin-top: 5px; color: #064f5d; font-weight: 700; }
+
+/* Visual system: the four approved Hail colours only. */
+:root {
+  --bg: #f4f4f4;
+  --bg-raised: #f4f4f4;
+  --surface: #fff;
+  --ink: #005461;
+  --accent: #018790;
+  --border: #d7e3e4;
+  --hairline: #d7e3e4;
+  --muted: #53747a;
+  --font-sans: "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif;
+}
+
+body { font-family: var(--font-sans); background: var(--bg); }
+button, input, select, textarea { font-family: inherit; }
+.home-nav, .topbar, .site-header { background: var(--surface); border-color: var(--border); }
+.home-nav-link, .primary-nav a, .home-tab { color: var(--ink); }
+.home-nav-link:hover, .primary-nav a:hover, .home-tab:hover { background: var(--bg-raised); color: var(--accent); }
+.home-tab[aria-selected="true"], .home-tab.active, .primary-nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.btn, .home-search-go, .venue-primary-action, .hail-map-button { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover, .home-search-go:hover, .venue-primary-action:hover, .hail-map-button:hover { background: var(--ink); border-color: var(--ink); }
+.trail-hero { background-color: var(--ink); background-image: repeating-radial-gradient(ellipse at 20% 20%, #01879022 0 1px, transparent 1px 26px); color: #fff; }
+.trail-hero::before, .trail-hero::after { opacity: .12; }
+.home-search, .home-search-field, .hail-trail-search input, .hail-filter-grid select { border-color: var(--border); }
+.home-suggestion, .tile, .result-card, .hail-trail-card, .venue-card { border-color: var(--border); box-shadow: 0 4px 14px #00546114; }
+.tile:hover, .result-card:hover, .hail-trail-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #0054611f; }
+.result-card, .hail-trail-card { min-height: 100%; }
+.result-card .card-thumb, .hail-trail-card img { aspect-ratio: 4 / 3; }
+.result-card-name, .hail-trail-card h2 { color: var(--ink); }
+.result-card-meta, .hail-trail-card p { color: var(--muted); }
+.filter-chips, .hail-place-groups { scrollbar-color: var(--accent) transparent; }
+.filter-open, .chip, .hail-place-groups button, .hail-more-groups summary { border-color: var(--border); color: var(--ink); }
+.filter-open:hover, .chip:hover, .chip.on, .hail-place-groups button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.map-wrap > .map { border: 1px solid var(--border); }
+.maplibregl-ctrl-group { border-color: var(--border); box-shadow: 0 3px 12px #0054611c; }
+.maplibregl-ctrl-group button:hover { background: var(--bg-raised); }
+.pin { border: 2px solid var(--surface); box-shadow: 0 2px 8px #00546138; }
+.pin-glyph { color: var(--accent); }
+.sheet, .gpx-panel { border: 1px solid var(--border); box-shadow: 0 8px 24px #00546124; }
+.skeleton-card .sk-thumb, .skeleton-card .sk-line, .map-skeleton-pulse { background: var(--border); }
+.empty-state-icon { background: var(--bg-raised); color: var(--accent); }
+
+/* Keep touch targets and the mobile navigation compact and predictable. */
+@media (max-width: 760px) {
+  .home-nav-row, .topbar { min-height: 64px; height: auto; padding-block: 8px; }
+  .home-nav-actions, .primary-nav { gap: 2px; }
+  .home-nav-link, .primary-nav a { min-height: 44px; padding: 9px 10px; display: inline-flex; align-items: center; }
+  .home-nav-link:nth-child(n+4), .primary-nav a:nth-child(n+5) { display: none; }
+  .home-tabs { gap: 2px; overflow-x: auto; }
+  .home-tab { min-height: 44px; height: 44px; padding-inline: 10px; font-size: 16px; }
+  .trail-hero { padding-block: 44px 36px; }
+  .trail-hero h1 { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.15; }
+  .trail-hero p { max-width: 34ch; font-size: 1rem; }
+  .results-grid, .hail-trail-grid { gap: 16px; }
+  .result-card-name { font-size: 17px; }
+  .result-card-meta { font-size: 15px; }
+  .map-wrap > .map { border-radius: 0 !important; }
+  .sheet { border-radius: 18px 18px 0 0; max-height: 58vh; overflow: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
