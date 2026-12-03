@@ -172,6 +172,14 @@ button, input, select, textarea { font-family: inherit; }
 .trail-hero { background-color: var(--ink); background-image: linear-gradient(110deg, #005461e8, #018790b8), url('/brand/missing-place.png'); background-size: cover; background-position: center; color: #fff; }
 .trail-hero::before, .trail-hero::after { opacity: .12; }
 .home-search, .home-search-field, .hail-trail-search input, .hail-filter-grid select { border-color: var(--border); }
+.header-search .home-search { min-width: 0; overflow: visible; }
+.header-search .home-search-where { min-width: 0; padding-inline-end: 76px !important; padding-inline-start: 16px !important; overflow: hidden; }
+.header-search .home-search-where input { min-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.header-search .home-search-go { z-index: 2; inset-inline-end: 8px; }
+@media (max-width: 743px) {
+  .site-header .header-search .home-search-where { padding-inline-start: 48px !important; padding-inline-end: 52px !important; }
+  .site-header .header-search .home-search-go { inset-inline-end: 4px; }
+}
 .home-suggestion, .tile, .result-card, .hail-trail-card, .venue-card { border-color: var(--border); box-shadow: 0 4px 14px #00546114; }
 .tile:hover, .result-card:hover, .hail-trail-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #0054611f; }
 .result-card, .hail-trail-card { min-height: 100%; }
