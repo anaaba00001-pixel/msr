@@ -1,0 +1,2 @@
+import{i as e}from"./index-DyQ0n7U_.js";e(`/assets/maplibre-gl-worker-CNLXcz58.js`);var t=`https://tiles.openfreemap.org/styles/liberty`,n=`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg`,r=`Sentinel-2 cloudless 2020 · EOX`;export{r as n,n as r,t};
+//# sourceMappingURL=constants-2FKzw9V0.js.map

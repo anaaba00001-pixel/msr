@@ -1,0 +1,15 @@
+# hillGPX
+
+> A free, open-source map of 0+ hills and mountains in 0 countries, plus Singapore's stairwells and tall HDB blocks, with a community archive of walking routes up them.
+
+- Home and map: https://hillgpx.com/
+- Routes: https://hillgpx.com/#routes
+- Every place has a page at https://hillgpx.com/place/<slug>/ and every country at https://hillgpx.com/country/<iso-code>/
+- Sitemap: https://hillgpx.com/sitemap.xml
+- Licences (MIT code, CC BY 4.0 routes and reviews, CC BY-SA photos): https://hillgpx.com/#data
+
+## Countries with the most mapped summits
+
+
+## Walking routes
+
