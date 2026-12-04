@@ -422,3 +422,47 @@ html[lang="ar"] #root :is(.tile-name, .result-card-name, .hail-trail-card-title)
     translate: none;
   }
 }
+
+/* Match the text edges and spacing of place and trail cards in the map list. */
+html[lang="ar"] #root .map-page .result-card:has(.venue-card-detail-link) {
+  text-align: start;
+  gap: 0;
+}
+html[lang="ar"] #root .map-page .venue-card-detail-link {
+  flex: 1 0 auto;
+  min-inline-size: 0;
+}
+html[lang="ar"] #root .map-page .venue-card-detail-link
+  :is(.result-card-top, .result-card-meta, .result-card-gain) {
+  margin: 0;
+  padding-inline: 14px;
+  text-align: start;
+}
+html[lang="ar"] #root .map-page .venue-card-detail-link .result-card-top {
+  padding-block: 8px 3px;
+  align-items: start;
+}
+html[lang="ar"] #root .map-page .venue-card-detail-link .result-card-name {
+  min-inline-size: 0;
+  font-size: clamp(1.35rem, 2vw, 1.55rem);
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+html[lang="ar"] #root .map-page .venue-card-detail-link
+  :is(.result-card-meta, .result-card-gain) {
+  display: block;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+html[lang="ar"] #root .map-page .venue-card-detail-link .result-card-gain:empty {
+  display: none;
+}
+html[lang="ar"] #root .map-page .result-card > .google-maps-link {
+  align-self: start;
+  margin: 8px 14px 12px !important;
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
