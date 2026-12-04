@@ -176,7 +176,7 @@ button, input, select, textarea { font-family: inherit; }
 .home-tab[aria-selected="true"], .home-tab.active, .primary-nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
 .btn, .home-search-go, .venue-primary-action, .hail-map-button { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn:hover, .home-search-go:hover, .venue-primary-action:hover, .hail-map-button:hover { background: var(--ink); border-color: var(--ink); }
-.trail-hero { background-color: var(--ink); background-image: linear-gradient(110deg, #005461e8, #018790b8), url('/brand/missing-place.png'); background-size: cover; background-position: center; color: #fff; }
+.trail-hero { background-color: var(--ink); background-image: linear-gradient(180deg, #ffffff77, #f4f4f4b3), url('/assets/bukit-timah-tint.webp'); background-size: cover; background-position: center; color: var(--ink); }
 .trail-hero::before, .trail-hero::after { opacity: .12; }
 .home-search, .home-search-field, .hail-trail-search input, .hail-filter-grid select { border-color: var(--border); }
 .header-search .home-search { min-width: 0; overflow: visible; }
@@ -389,3 +389,6 @@ html[lang="ar"] #root :is(h1, h2, h3, .tile-name, .result-card-name, .hail-trail
 html[lang="ar"] #root :is(.tile-name, .result-card-name, .hail-trail-card-title) {
   font-size: clamp(1.3rem, 2.1vw, 1.6rem);
 }
+
+.trail-hero-map { display: none; }
+.trail-hero :is(.trail-hero-title, .trail-hero-lead, .trail-steps li strong, .trail-steps li > span:not(.trail-dot)) { color: var(--ink); }
