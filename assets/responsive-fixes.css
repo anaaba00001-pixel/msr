@@ -379,3 +379,13 @@ a[href*="loc.wiki"] { display: none !important; }
     min-inline-size: 100%;
   }
 }
+
+/* Lateef for Arabic headings and place and trail names. */
+html[lang="ar"] #root :is(h1, h2, h3, .tile-name, .result-card-name, .hail-trail-card-title) {
+  font-family: "Lateef", "Tajawal", Tahoma, sans-serif;
+  line-height: 1.25;
+}
+
+html[lang="ar"] #root :is(.tile-name, .result-card-name, .hail-trail-card-title) {
+  font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+}
