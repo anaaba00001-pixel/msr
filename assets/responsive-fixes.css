@@ -176,7 +176,7 @@ button, input, select, textarea { font-family: inherit; }
 .home-tab[aria-selected="true"], .home-tab.active, .primary-nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
 .btn, .home-search-go, .venue-primary-action, .hail-map-button { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn:hover, .home-search-go:hover, .venue-primary-action:hover, .hail-map-button:hover { background: var(--ink); border-color: var(--ink); }
-.trail-hero { background-color: var(--ink); background-image: linear-gradient(180deg, #ffffff77, #f4f4f4b3), url('/assets/bukit-timah-tint.webp'); background-size: cover; background-position: center; color: var(--ink); }
+.trail-hero { background-color: var(--ink); background-image: none; background-size: cover; background-position: center; color: var(--ink); }
 .trail-hero::before, .trail-hero::after { opacity: .12; }
 .home-search, .home-search-field, .hail-trail-search input, .hail-filter-grid select { border-color: var(--border); }
 .header-search .home-search { min-width: 0; overflow: visible; }
@@ -390,5 +390,35 @@ html[lang="ar"] #root :is(.tile-name, .result-card-name, .hail-trail-card-title)
   font-size: clamp(1.3rem, 2.1vw, 1.6rem);
 }
 
-.trail-hero-map { display: none; }
+.trail-hero-map { display: block; }
 .trail-hero :is(.trail-hero-title, .trail-hero-lead, .trail-steps li strong, .trail-steps li > span:not(.trail-dot)) { color: var(--ink); }
+
+/* Move the topographic image and its contours as one layer. */
+.trail-hero { background-color: #edf2e6; }
+.trail-hero .trail-hero-map {
+  mask-image: none;
+  -webkit-mask-image: none;
+  translate: calc(var(--px, 0) * -24px) calc(var(--py, 0) * -20px);
+  transition: translate .9s cubic-bezier(.22, 1, .36, 1);
+  animation: hail-hero-drift 24s ease-in-out infinite alternate;
+}
+.trail-hero .trail-hero-map > :is(.tints, .lines) {
+  object-position: center;
+  translate: none;
+  animation: none;
+}
+.trail-hero .trail-hero-map .tints { opacity: .76; }
+.trail-hero .trail-hero-map .lines { opacity: .43; }
+.trail-hero .trail-hero-map .lines path { stroke: #005461; }
+.trail-hero .trail-path { stroke: #005461; }
+@keyframes hail-hero-drift {
+  from { transform: scale(1.08); }
+  to { transform: translate(-2%, -1.5%) scale(1.14); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail-hero .trail-hero-map {
+    animation: none;
+    transition: none;
+    translate: none;
+  }
+}
