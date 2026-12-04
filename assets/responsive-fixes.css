@@ -291,3 +291,7 @@ button, input, select, textarea { font-family: inherit; }
 
 /* Do not expose legacy loc.wiki short-links in any rendered content. */
 a[href*="loc.wiki"] { display: none !important; }
+
+/* Hide the unavailable elevation summary; it adds no useful information. */
+.card-height,
+.result-card-gain { display: none !important; }
