@@ -292,6 +292,90 @@ button, input, select, textarea { font-family: inherit; }
 /* Do not expose legacy loc.wiki short-links in any rendered content. */
 a[href*="loc.wiki"] { display: none !important; }
 
-/* Hide the unavailable elevation summary; it adds no useful information. */
-.card-height,
-.result-card-gain { display: none !important; }
+/* Map search and exploration controls. */
+.site-header .header-search {
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.site-header .header-search .locate-btn {
+  position: relative;
+  inset: auto;
+  flex: 0 0 44px;
+  inline-size: 44px;
+  block-size: 44px;
+  transform: none;
+}
+
+.site-header .map-search .search-hint {
+  display: none;
+}
+
+.site-header .header-search .map-search .home-search-where {
+  padding-inline: 56px 12px !important;
+}
+
+.site-header .header-search .map-search .home-search-go {
+  inset-inline: 4px auto;
+  inline-size: 44px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 44px;
+}
+
+.filterbar .mode-switch {
+  inline-size: max-content;
+  grid-template-columns: repeat(2, minmax(70px, 1fr));
+  padding: 3px;
+}
+
+.filterbar .mode-tab {
+  block-size: 44px;
+  padding-inline: 10px;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.filterbar .filter-open {
+  inline-size: auto;
+  min-inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  gap: 6px;
+  border-radius: 12px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.filterbar .filter-open:hover,
+.filterbar .filter-open:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.filterbar .filter-open-label {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  clip-path: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+@media (max-width: 743px) {
+  .site-header .header-search {
+    gap: 4px;
+  }
+
+  .site-header .header-search .map-search .searchbar-results {
+    inset-inline: 0;
+    inline-size: 100%;
+    min-inline-size: 100%;
+  }
+}
