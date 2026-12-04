@@ -288,3 +288,6 @@ button, input, select, textarea { font-family: inherit; }
 
 /* The detail header no longer shows the duplicate Save/Share actions. */
 .venue-icon-actions { display: none !important; }
+
+/* Do not expose legacy loc.wiki short-links in any rendered content. */
+a[href*="loc.wiki"] { display: none !important; }
